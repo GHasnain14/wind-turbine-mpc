@@ -1,0 +1,8 @@
+Third-party material in this repository
+
+data/nrel5mw/Cp_Ct_Cq.NREL5MW.txt
+  Rotor power, thrust and torque coefficient tables for the NREL 5 MW reference turbine,
+  taken from the ROSCO toolbox (https://github.com/NREL/ROSCO, release v2.10.6, Apache License 2.0).
+  The licence text is in data/nrel5mw/LICENSE-ROSCO-Apache-2.0.
+  The turbine parameters in src/windmpc/turbine.py come from the public NREL 5 MW definition
+  (Jonkman et al., NREL/TP-500-38060, 2009) and the ROSCO / OpenFAST NREL 5 MW input files.

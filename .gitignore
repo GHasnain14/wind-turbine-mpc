@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+results_quick/
+results/*_checkpoint.jsonl
+results_rerun/
+results/*.log
+*.log
+.vscode/
+.DS_Store
+build/
+dist/
