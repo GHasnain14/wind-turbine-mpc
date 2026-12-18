@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" fill="#ffffff"/>
+  <text x="30" y="34" font-size="20" font-weight="600" fill="#111827">Figure 3. How the comparison is kept fair</text>
+  <text x="30" y="56" font-size="13" fill="#4b5563">Three separate sets of wind series. The test set is used once, after every choice is frozen.</text>
+
+  <g font-size="12">
+    <!-- three data sets -->
+    <rect x="30" y="85" width="270" height="130" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+    <text x="165" y="110" text-anchor="middle" font-size="14" font-weight="600" fill="#0c4a6e">Training winds</text>
+    <text x="165" y="130" text-anchor="middle" fill="#0c4a6e">24 seeds x 7 mean speeds (6 to 20 m/s)</text>
+    <text x="165" y="150" text-anchor="middle" fill="#0c4a6e">Used only to train the two learned</text>
+    <text x="165" y="166" text-anchor="middle" fill="#0c4a6e">forecasters (ridge, gradient boosting).</text>
+    <text x="165" y="196" text-anchor="middle" fill="#0c4a6e" font-style="italic">output: forecaster models</text>
+
+    <rect x="345" y="85" width="270" height="130" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+    <text x="480" y="110" text-anchor="middle" font-size="14" font-weight="600" fill="#78350f">Tuning winds</text>
+    <text x="480" y="130" text-anchor="middle" fill="#78350f">3 seeds x 3 mean speeds (9 to 14 m/s)</text>
+    <text x="480" y="150" text-anchor="middle" fill="#78350f">Pick the MPC weights (persistence MPC, no AI)</text>
+    <text x="480" y="166" text-anchor="middle" fill="#78350f">with one rule fixed before the test (see README).</text>
+    <text x="480" y="196" text-anchor="middle" fill="#78350f" font-style="italic">output: one weight set, same for all MPCs</text>
+
+    <rect x="660" y="85" width="270" height="130" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+    <text x="795" y="110" text-anchor="middle" font-size="14" font-weight="600" fill="#14532d">Test winds (never touched before)</text>
+    <text x="795" y="130" text-anchor="middle" fill="#14532d">8 seeds x 5 mean speeds (8 to 16 m/s)</text>
+    <text x="795" y="150" text-anchor="middle" fill="#14532d">Every controller sees exactly the</text>
+    <text x="795" y="166" text-anchor="middle" fill="#14532d">same wind series (paired design).</text>
+    <text x="795" y="196" text-anchor="middle" fill="#14532d" font-style="italic">output: the numbers in the README</text>
+  </g>
+
+  <line x1="165" y1="215" x2="165" y2="262" stroke="#374151" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="480" y1="215" x2="480" y2="262" stroke="#374151" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="795" y1="215" x2="795" y2="262" stroke="#374151" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- controllers row -->
+  <text x="30" y="285" font-size="14" font-weight="600" fill="#111827">Five controllers on the same test winds</text>
+  <g font-size="12">
+    <rect x="30" y="298" width="170" height="70" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+    <text x="115" y="322" text-anchor="middle" font-weight="600" fill="#111827">Baseline</text>
+    <text x="115" y="340" text-anchor="middle" fill="#374151">ROSCO-style, no preview</text>
+
+    <rect x="215" y="298" width="170" height="70" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+    <text x="300" y="322" text-anchor="middle" font-weight="600" fill="#7c2d12">MPC + persistence</text>
+    <text x="300" y="340" text-anchor="middle" fill="#7c2d12">wind stays as it is</text>
+
+    <rect x="400" y="298" width="170" height="70" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+    <text x="485" y="322" text-anchor="middle" font-weight="600" fill="#7c2d12">MPC + ridge</text>
+    <text x="485" y="340" text-anchor="middle" fill="#7c2d12">linear learned forecast</text>
+
+    <rect x="585" y="298" width="170" height="70" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+    <text x="670" y="322" text-anchor="middle" font-weight="600" fill="#7c2d12">MPC + boosted trees</text>
+    <text x="670" y="340" text-anchor="middle" fill="#7c2d12">nonlinear learned forecast</text>
+
+    <rect x="770" y="298" width="160" height="70" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="850" y="322" text-anchor="middle" font-weight="600" fill="#7c2d12">MPC + oracle</text>
+    <text x="850" y="340" text-anchor="middle" fill="#7c2d12">sees the true future (limit)</text>
+  </g>
+
+  <!-- how to read -->
+  <text x="30" y="405" font-size="14" font-weight="600" fill="#111827">How to read the answer</text>
+  <g font-size="12" fill="#374151">
+    <text x="30" y="428">1. Oracle vs persistence: the most any forecast could add. If this gap is small, no AI forecast can help much.</text>
+    <text x="30" y="446">2. Learned vs persistence: what the AI actually adds in this setup (the headline of the repo).</text>
+    <text x="30" y="464">3. Everything vs baseline: the value of MPC itself. It also depends on how good the baseline is, so read it with care.</text>
+    <text x="30" y="490" fill="#4b5563">Numbers are percent changes with 95% t intervals over the 8 seeds. An interval that includes zero means: no proven difference.</text>
+  </g>
+</svg>
