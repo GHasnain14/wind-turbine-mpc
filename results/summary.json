@@ -1,0 +1,22 @@
+{
+  "chosen_weights": {
+    "w_tower": 30.0,
+    "w_speed": 30.0,
+    "w_rate_beta": 0.3
+  },
+  "n_runs": 200,
+  "test_means": [
+    8.0,
+    10.0,
+    11.4,
+    13.0,
+    16.0
+  ],
+  "test_seeds": 8,
+  "example_trace": {
+    "mean": 13.0,
+    "seed": 2000
+  },
+  "quick": false,
+  "mpc_failures": 0
+}
