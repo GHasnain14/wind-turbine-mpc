@@ -161,7 +161,7 @@ The conclusions do not change in this small check. A full re-tune and a full rer
 
 ## The model and the controllers
 
-### Turbine model (`src/windmpc/turbine.py`, `plant.py`)
+### Turbine model (`src/turbine.py`, `plant.py`)
 
 - NREL 5 MW reference turbine, simplified to **3 dynamic states**: rotor speed, and the first tower fore-aft mode (position and velocity). Torque and pitch are two more states (rate-limited actuators), so the plant has 5 states in total.
 - Rotor power and thrust come from the Cp and Ct tables of the ROSCO toolbox (Apache 2.0, copy in `data/nrel5mw/`). Peak Cp in this table is 0.4659 at tip speed ratio 7.5, lower than the 0.482 in the original NREL report. With this table, steady state at 11.4 m/s gives only 4.94 MW (a reviewer's calculation, not in `results/`), so the real rated wind is about 11.5 m/s. The 11.4 m/s bin is where every MPC loses the most energy.
@@ -266,15 +266,15 @@ run_all.ps1, run_all.sh     set up, test, run
 requirements.txt            loose versions used by the wrappers
 requirements-lock.txt       exact versions behind the shipped results
 pyproject.toml
-src/windmpc/turbine.py      turbine constants, Cp/Ct spline, aerodynamic derivatives
-src/windmpc/plant.py        plant, RK4 step, rate-limited actuators
-src/windmpc/baseline.py     simplified ROSCO-inspired baseline controller
-src/windmpc/mpc.py          linear time-varying MPC (CVXPY)
-src/windmpc/wind.py         Kaimal wind, rotor-averaging filter
-src/windmpc/forecast.py     oracle, persistence, ridge, boosted-tree forecasters
-src/windmpc/sim.py          closed-loop simulation, metrics, rainflow
-src/windmpc/experiments.py  protocol: training, tuning rule, intervals, parallel runner
-src/windmpc/report.py       figures
+src/turbine.py      turbine constants, Cp/Ct spline, aerodynamic derivatives
+src/plant.py        plant, RK4 step, rate-limited actuators
+src/baseline.py     simplified ROSCO-inspired baseline controller
+src/mpc.py          linear time-varying MPC (CVXPY)
+src/wind.py         Kaimal wind, rotor-averaging filter
+src/forecast.py     oracle, persistence, ridge, boosted-tree forecasters
+src/sim.py          closed-loop simulation, metrics, rainflow
+src/experiments.py  protocol: training, tuning rule, intervals, parallel runner
+src/report.py       figures
 scripts/run_all.py          the whole pipeline (5 stages)
 tests/                      31 tests
 docs/                       methodology diagrams (Figures 1 to 3), docs/qa_reports/ the three review reports
