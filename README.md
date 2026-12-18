@@ -282,7 +282,7 @@ results/                    outputs of the shipped run; results/history_v1/ is t
 data/nrel5mw/               ROSCO Cp/Ct table and licence
 ```
 
-## How this repository was made
+## Acknowledgement
 
 This project was developed with the assistance of AI tools and the references cited below. AI was used as a supporting resource during development, research, and implementation. However, the technical decisions, questions, analysis, and interpretation of results are my own and remain my responsibility to explain and defend. The code is intended to be transparent, readable, reproducible, and independently verifiable rather than blindly trusted. I take ownership of understanding the implementation, validating its outputs, and justifying the conclusions drawn from it.
 
