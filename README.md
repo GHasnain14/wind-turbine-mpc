@@ -284,7 +284,7 @@ data/nrel5mw/               ROSCO Cp/Ct table and licence
 
 ## How this repository was made
 
-I built this project with AI assistance (Claude by Anthropic) for code, simulation runs, figures and drafting, and had it checked by three separate review passes (code and reproduction, numbers and figures, physics and claims). Those reviews found real problems, which are fixed or listed above. The three review reports are in `docs/qa_reports/`. The decisions, the questions and the interpretation of results are mine to defend, and the code is meant to be read and rerun, not trusted.
+I built this project with AI assistance. The decisions, the questions and the interpretation of results are mine to defend, and the code is meant to be read and rerun, not trusted.
 
 ## References
 
