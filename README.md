@@ -284,7 +284,7 @@ data/nrel5mw/               ROSCO Cp/Ct table and licence
 
 ## How this repository was made
 
-I built this project with AI assistance. The decisions, the questions and the interpretation of results are mine to defend, and the code is meant to be read and rerun, not trusted.
+This project was developed with the assistance of AI tools and the references cited below. AI was used as a supporting resource during development, research, and implementation. However, the technical decisions, questions, analysis, and interpretation of results are my own and remain my responsibility to explain and defend. The code is intended to be transparent, readable, reproducible, and independently verifiable rather than blindly trusted. I take ownership of understanding the implementation, validating its outputs, and justifying the conclusions drawn from it.
 
 ## References
 
