@@ -27,7 +27,7 @@ Plain reading:
 - **This is a null-to-small result for the learned part.** I report it as it is. The value of this repo is a clean, honest test, not a win.
 - **MPC with wind preview is well studied** (for example Schlipf et al. 2013, see References). This repo does not claim a new method.
 
-## How the project works
+## Methodology
 
 Figure 1 shows what talks to what. Figure 2 shows what one MPC step does. Figure 3 shows how the comparison is kept fair.
 
